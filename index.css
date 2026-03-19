@@ -734,6 +734,7 @@ a:hover {
   display: flex;
   gap: 1rem;
   justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
   margin-bottom: 2rem;
   position: relative;
