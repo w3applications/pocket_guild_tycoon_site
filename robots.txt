@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://guild-master-tycoon.com/sitemap.xml

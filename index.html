@@ -1,21 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Guild Master Tycoon — Build Your Legend</title>
   <meta name="description"
-    content="Recruit legendary heroes, conquer epic quests, fortify your guild against rival raiders, and build the most powerful guild in the realm. Guild Master Tycoon is the ultimate RPG tycoon adventure for mobile.">
+    content="Recruit legendary heroes, conquer epic quests, claim territories in the weekly Territory Wars, fortify your guild against rival raiders, and build the most powerful guild in the realm. Guild Master Tycoon is the ultimate RPG tycoon adventure for mobile.">
   <meta name="keywords"
-    content="guild master tycoon, RPG, tycoon, mobile game, fantasy, hero recruitment, quests, guild defense, raids">
+    content="guild master tycoon, RPG, tycoon, mobile game, fantasy, hero recruitment, quests, guild defense, raids, territory wars, conquest, PvP, strategy">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="canonical" href="https://guild-master-tycoon.com/">
 
-  <!-- Open Graph -->
+  <!-- Open Graph (link previews in iMessage, WhatsApp, Discord, Slack, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Guild Master Tycoon">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://guild-master-tycoon.com/">
   <meta property="og:title" content="Guild Master Tycoon — Build Your Legend">
   <meta property="og:description"
-    content="Recruit legendary heroes, conquer epic quests, fortify your guild against rival raiders, and build the most powerful guild in the realm.">
-  <meta property="og:image" content="assets/hero-banner.png">
-  <meta property="og:type" content="website">
+    content="Recruit legendary heroes, conquer epic quests, claim territories in the weekly Territory Wars, and build the most powerful guild in the realm.">
+  <meta property="og:image" content="https://guild-master-tycoon.com/assets/hero-banner.png">
+  <meta property="og:image:width" content="640">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Guild Master Tycoon guild hall artwork">
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,20 +39,44 @@
     rel="stylesheet">
 
   <link rel="stylesheet" href="index.css">
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["VideoGame", "MobileApplication"],
+    "name": "Guild Master Tycoon",
+    "url": "https://guild-master-tycoon.com/",
+    "image": "https://guild-master-tycoon.com/assets/hero-banner.png",
+    "description": "Recruit legendary heroes, conquer epic quests, claim territories in the weekly Territory Wars, fortify your guild against rival raiders, and build the most powerful guild in the realm.",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "iOS, Android",
+    "genre": ["Role-playing game", "Tycoon", "Strategy"],
+    "playMode": "MultiPlayer",
+    "installUrl": [
+      "https://apps.apple.com/ca/app/guild-master-tycoon/id6759304901",
+      "https://play.google.com/store/apps/details?id=com.w3applications.questlord"
+    ],
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Organization", "name": "W3 Applications" }
+  }
+  </script>
 </head>
 
 <body>
   <!-- Navigation -->
-  <nav id="main-nav" class="navbar">
+  <nav id="main-nav" class="navbar" aria-label="Main">
     <div class="nav-container">
       <a href="#" class="nav-logo">
         <span class="logo-icon">⚔️</span>
         <span class="logo-text">Guild Master Tycoon</span>
       </a>
-      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"
+        aria-controls="nav-menu">
         <span class="hamburger"></span>
       </button>
       <ul id="nav-menu" class="nav-menu">
+        <li><a href="#territory-wars" class="nav-link">Territory Wars</a></li>
         <li><a href="#features" class="nav-link">Features</a></li>
         <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
         <li><a href="#cta" class="nav-link nav-cta">Play Now</a></li>
@@ -48,17 +86,19 @@
 
   <!-- Hero Section -->
   <header id="hero" class="hero">
-    <canvas id="particle-canvas" class="particle-canvas"></canvas>
+    <canvas id="particle-canvas" class="particle-canvas" aria-hidden="true"></canvas>
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <div class="hero-badge reveal">⚔️ RPG Tycoon Adventure</div>
+      <a href="#territory-wars" class="hero-badge reveal">
+        <span class="hero-badge-new">New</span> Territory Wars <span class="hero-badge-arrow" aria-hidden="true">→</span>
+      </a>
       <h1 class="hero-title reveal">
         Build Your <span class="text-gradient">Legendary</span> Guild
       </h1>
       <p class="hero-subtitle reveal">
         Recruit warriors, mages, and rogues. Send them on epic quests.
-        Fortify your guild against rival raiders. Collect powerful loot
-        and rise to the top of the leaderboards.
+        Conquer territories in the weekly war, fortify your guild against
+        rival raiders, and rise to the top of the leaderboards.
       </p>
       <div class="hero-actions reveal">
         <a href="#cta" class="btn btn-primary">
@@ -67,11 +107,99 @@
         <a href="#features" class="btn btn-secondary">Learn More ↓</a>
       </div>
       <div class="hero-image reveal">
-        <img src="assets/hero-banner.png" alt="Guild Master Tycoon - Guild Hall" class="hero-img" loading="eager">
-        <div class="hero-img-glow"></div>
+        <div class="hero-img-glow" aria-hidden="true"></div>
+        <picture>
+          <source srcset="assets/hero-banner.webp" type="image/webp">
+          <img src="assets/hero-banner.png" alt="Guild Master Tycoon - Guild Hall" class="hero-img" width="640"
+            height="640" fetchpriority="high" decoding="async">
+        </picture>
       </div>
     </div>
   </header>
+
+  <!-- Territory Wars Spotlight -->
+  <section id="territory-wars" class="spotlight">
+    <div class="container">
+      <div class="spotlight-grid">
+        <div class="spotlight-copy reveal">
+          <span class="section-tag">New in v1.31</span>
+          <h2 class="section-title spotlight-title">Claim Your Ground in <span class="text-gradient">Territory
+              Wars</span></h2>
+          <p class="spotlight-lead">Every week the map is redrawn and the land rush begins. Scout a territory, declare
+            a siege with your best warband, and hold it against every rival on your map for hourly War Spoils.</p>
+          <ul class="spotlight-points">
+            <li class="spotlight-point">
+              <span class="spotlight-point-icon" aria-hidden="true">🗺️</span>
+              <div>
+                <h3>18 Territories, Three Tiers</h3>
+                <p>From the outskirts of Mill Hollow to the crown lands of Sovereign's Rest. Richer land pays more
+                  spoils — and is guarded harder.</p>
+              </div>
+            </li>
+            <li class="spotlight-point">
+              <span class="spotlight-point-icon" aria-hidden="true">⚡</span>
+              <div>
+                <h3>Declare a Siege</h3>
+                <p>Spend War Energy to march 3–6 heroes on any node. Scout the full garrison first; no fight is ever a
+                  sure thing.</p>
+              </div>
+            </li>
+            <li class="spotlight-point">
+              <span class="spotlight-point-icon" aria-hidden="true">🏰</span>
+              <div>
+                <h3>Fortify and Defend</h3>
+                <p>Get the alarm the moment you're besieged and one hour to reinforce. Fortifications up to Tier 5
+                  follow you week after week.</p>
+              </div>
+            </li>
+            <li class="spotlight-point">
+              <span class="spotlight-point-icon" aria-hidden="true">⚔️</span>
+              <div>
+                <h3>Spend Your Spoils</h3>
+                <p>Exclusive cosmetics, titles, and territory banners in the War Spoils Shop. The longest holders top
+                  the Warlords leaderboard.</p>
+              </div>
+            </li>
+          </ul>
+          <div class="spotlight-actions">
+            <a href="#cta" class="btn btn-primary">
+              <span class="btn-icon">⚔️</span> Join This Week's War
+            </a>
+          </div>
+        </div>
+        <div class="spotlight-visual reveal">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <picture>
+                <source srcset="assets/territory-wars-map.webp" type="image/webp">
+                <img src="assets/territory-wars-map.png"
+                  alt="The Territory Wars map in Guild Master Tycoon, showing eighteen territories with their spoils rates and owners"
+                  width="640" height="1384" loading="lazy" decoding="async">
+              </picture>
+            </div>
+          </div>
+        </div>
+      </div>
+      <dl class="spotlight-stats reveal">
+        <div class="stat">
+          <dd class="stat-value">18</dd>
+          <dt class="stat-label">Territories</dt>
+        </div>
+        <div class="stat">
+          <dd class="stat-value">Weekly</dd>
+          <dt class="stat-label">Map Reset</dt>
+        </div>
+        <div class="stat">
+          <dd class="stat-value">100</dd>
+          <dt class="stat-label">Rivals Per Map</dt>
+        </div>
+        <div class="stat">
+          <dd class="stat-value">Tier 5</dd>
+          <dt class="stat-label">Fortifications</dt>
+        </div>
+      </dl>
+    </div>
+  </section>
 
   <!-- Features Section -->
   <section id="features" class="features">
@@ -83,10 +211,34 @@
           the ultimate tycoon experience.</p>
       </div>
       <div class="features-grid">
+        <!-- Feature: Territory Wars (wide) -->
+        <div class="feature-card feature-card--wide reveal" id="feature-territory">
+          <div class="feature-img-wrapper">
+            <picture>
+              <source srcset="assets/territory-wars.webp" type="image/webp">
+              <img src="assets/territory-wars.png" alt="Territory Wars" class="feature-img" width="640" height="640"
+                loading="lazy" decoding="async">
+            </picture>
+            <div class="feature-img-overlay"></div>
+            <span class="feature-badge">New</span>
+          </div>
+          <div class="feature-content">
+            <div class="feature-icon">🗺️</div>
+            <h3 class="feature-title">Territory Wars</h3>
+            <p class="feature-desc">Join the weekly war map and lay siege to one of 18 territories, from Mill Hollow to
+              Sovereign's Rest. Garrison your heroes, fortify the walls, and hold your ground for hourly War Spoils —
+              the realm belongs to those who keep it.</p>
+            <a href="#territory-wars" class="feature-link">See how it works <span aria-hidden="true">↑</span></a>
+          </div>
+        </div>
         <!-- Feature 1 -->
         <div class="feature-card reveal" id="feature-recruit">
           <div class="feature-img-wrapper">
-            <img src="assets/hero-recruitment.png" alt="Recruit Heroes" class="feature-img" loading="lazy">
+            <picture>
+              <source srcset="assets/hero-recruitment.webp" type="image/webp">
+              <img src="assets/hero-recruitment.png" alt="Recruit Heroes" class="feature-img" width="640" height="640"
+                loading="lazy" decoding="async">
+            </picture>
             <div class="feature-img-overlay"></div>
           </div>
           <div class="feature-content">
@@ -99,7 +251,11 @@
         <!-- Feature 2 -->
         <div class="feature-card reveal" id="feature-quests">
           <div class="feature-img-wrapper">
-            <img src="assets/epic-quests.png" alt="Epic Quests" class="feature-img" loading="lazy">
+            <picture>
+              <source srcset="assets/epic-quests.webp" type="image/webp">
+              <img src="assets/epic-quests.png" alt="Epic Quests" class="feature-img" width="640" height="640"
+                loading="lazy" decoding="async">
+            </picture>
             <div class="feature-img-overlay"></div>
           </div>
           <div class="feature-content">
@@ -112,7 +268,11 @@
         <!-- Feature 3 -->
         <div class="feature-card reveal" id="feature-loot">
           <div class="feature-img-wrapper">
-            <img src="assets/loot-gear.png" alt="Loot & Gear" class="feature-img" loading="lazy">
+            <picture>
+              <source srcset="assets/loot-gear.webp" type="image/webp">
+              <img src="assets/loot-gear.png" alt="Loot & Gear" class="feature-img" width="640" height="640"
+                loading="lazy" decoding="async">
+            </picture>
             <div class="feature-img-overlay"></div>
           </div>
           <div class="feature-content">
@@ -125,7 +285,11 @@
         <!-- Feature 4 -->
         <div class="feature-card reveal" id="feature-leaderboard">
           <div class="feature-img-wrapper">
-            <img src="assets/leaderboards.png" alt="Leaderboards" class="feature-img" loading="lazy">
+            <picture>
+              <source srcset="assets/leaderboards.webp" type="image/webp">
+              <img src="assets/leaderboards.png" alt="Leaderboards" class="feature-img" width="640" height="640"
+                loading="lazy" decoding="async">
+            </picture>
             <div class="feature-img-overlay"></div>
           </div>
           <div class="feature-content">
@@ -138,7 +302,11 @@
         <!-- Feature 5 -->
         <div class="feature-card reveal" id="feature-upgrades">
           <div class="feature-img-wrapper">
-            <img src="assets/guild-upgrades.png" alt="Fortify Your Guild" class="feature-img" loading="lazy">
+            <picture>
+              <source srcset="assets/guild-upgrades.webp" type="image/webp">
+              <img src="assets/guild-upgrades.png" alt="Fortify Your Guild" class="feature-img" width="1024"
+                height="1024" loading="lazy" decoding="async">
+            </picture>
             <div class="feature-img-overlay"></div>
           </div>
           <div class="feature-content">
@@ -151,7 +319,11 @@
         <!-- Feature 6 -->
         <div class="feature-card reveal" id="feature-raids">
           <div class="feature-img-wrapper">
-            <img src="assets/guild-raids.png" alt="Defend Against Raids" class="feature-img" loading="lazy">
+            <picture>
+              <source srcset="assets/guild-raids.webp" type="image/webp">
+              <img src="assets/guild-raids.png" alt="Defend Against Raids" class="feature-img" width="1024"
+                height="1024" loading="lazy" decoding="async">
+            </picture>
             <div class="feature-img-overlay"></div>
           </div>
           <div class="feature-content">
@@ -181,7 +353,7 @@
           <p class="step-desc">Browse the tavern and handpick heroes with the stats you need. Build a balanced roster of
             Warriors, Mages, and Rogues.</p>
         </div>
-        <div class="step-connector reveal">
+        <div class="step-connector reveal" aria-hidden="true">
           <div class="connector-line"></div>
           <div class="connector-arrow">→</div>
         </div>
@@ -192,7 +364,7 @@
           <p class="step-desc">Match your heroes to quests based on their strengths. Higher risk means greater rewards —
             gold, XP, and rare loot.</p>
         </div>
-        <div class="step-connector reveal">
+        <div class="step-connector reveal" aria-hidden="true">
           <div class="connector-line"></div>
           <div class="connector-arrow">→</div>
         </div>
@@ -203,7 +375,7 @@
           <p class="step-desc">Spend gold on guild upgrades and defenses to fend off rival raiders. Balance upkeep
             against your growing roster.</p>
         </div>
-        <div class="step-connector reveal">
+        <div class="step-connector reveal" aria-hidden="true">
           <div class="connector-line"></div>
           <div class="connector-arrow">→</div>
         </div>
@@ -211,8 +383,8 @@
           <div class="step-number">04</div>
           <div class="step-icon">🏆</div>
           <h3 class="step-title">Dominate</h3>
-          <p class="step-desc">Level up heroes, equip legendary gear, and climb the leaderboards. Maintain daily streaks
-            for milestone rewards.</p>
+          <p class="step-desc">Level up heroes, equip legendary gear, and conquer territories in the weekly war. Climb
+            the leaderboards and keep your daily streak alive.</p>
         </div>
       </div>
     </div>
@@ -227,20 +399,21 @@
         <p class="cta-subtitle">Join thousands of guild masters already conquering the realm. Your legend awaits.</p>
         <div class="cta-actions">
           <a href="https://apps.apple.com/ca/app/guild-master-tycoon/id6759304901" id="download-ios"
-            style="display:inline-block;">
+            class="store-badge store-badge--apple" target="_blank" rel="noopener">
             <img
               src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83&amp;releaseDate=1736985600"
-              alt="Download on the App Store" style="height: 54px;">
+              alt="Download on the App Store" width="250" height="83">
           </a>
           <a href="https://play.google.com/store/apps/details?id=com.w3applications.questlord" id="download-android"
-            style="display:inline-block;">
+            class="store-badge store-badge--google" target="_blank" rel="noopener">
             <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
-              alt="Get it on Google Play" style="height: 80px;">
+              alt="Get it on Google Play" width="646" height="250">
           </a>
         </div>
         <div class="cta-features">
           <span class="cta-feature">✓ Free to Play</span>
           <span class="cta-feature">✓ Cloud Save</span>
+          <span class="cta-feature">✓ Weekly Territory Wars</span>
           <span class="cta-feature">✓ Daily Login Rewards &amp; Streak Milestones</span>
         </div>
       </div>
@@ -250,16 +423,28 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
-      <div class="footer-content">
+      <div class="footer-top">
         <div class="footer-brand">
           <span class="logo-icon">⚔️</span>
           <span class="logo-text">Guild Master Tycoon</span>
         </div>
-        <div class="footer-links">
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#territory-wars">Territory Wars</a>
           <a href="#features">Features</a>
           <a href="#how-it-works">How It Works</a>
-        </div>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
         <p class="footer-copy">&copy; 2026 Guild Master Tycoon. All rights reserved.</p>
+        <div class="footer-store">
+          <a href="https://apps.apple.com/ca/app/guild-master-tycoon/id6759304901" target="_blank" rel="noopener">App
+            Store</a>
+          <span class="footer-dot" aria-hidden="true">·</span>
+          <a href="https://play.google.com/store/apps/details?id=com.w3applications.questlord" target="_blank"
+            rel="noopener">Google Play</a>
+        </div>
       </div>
     </div>
   </footer>

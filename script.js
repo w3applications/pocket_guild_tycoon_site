@@ -1,21 +1,26 @@
 /* ============================================
    SCROLL REVEAL — Intersection Observer
    ============================================ */
-const revealObserver = new IntersectionObserver(
-    (entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                revealObserver.unobserve(entry.target);
-            }
-        });
-    },
-    { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
-);
+const revealElements = document.querySelectorAll('.reveal');
 
-document.querySelectorAll('.reveal').forEach((el) => {
-    revealObserver.observe(el);
-});
+if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
+    );
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+} else {
+    // Old browsers: show everything immediately rather than hiding content.
+    revealElements.forEach((el) => el.classList.add('visible'));
+}
 
 /* ============================================
    NAVBAR — Scroll effect + Mobile toggle
@@ -24,21 +29,40 @@ const navbar = document.getElementById('main-nav');
 const navToggle = document.getElementById('nav-toggle');
 const navMenu = document.getElementById('nav-menu');
 
-window.addEventListener('scroll', () => {
+const updateNavbar = () => {
     navbar.classList.toggle('scrolled', window.scrollY > 60);
-});
+};
+window.addEventListener('scroll', updateNavbar, { passive: true });
+updateNavbar();
+
+function setMenuOpen(open) {
+    navToggle.classList.toggle('active', open);
+    navMenu.classList.toggle('active', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+}
 
 navToggle.addEventListener('click', () => {
-    navToggle.classList.toggle('active');
-    navMenu.classList.toggle('active');
+    setMenuOpen(!navMenu.classList.contains('active'));
 });
 
 // Close mobile menu on link click
 navMenu.querySelectorAll('.nav-link').forEach((link) => {
-    link.addEventListener('click', () => {
-        navToggle.classList.remove('active');
-        navMenu.classList.remove('active');
-    });
+    link.addEventListener('click', () => setMenuOpen(false));
+});
+
+// Close on Escape
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+        setMenuOpen(false);
+        navToggle.focus();
+    }
+});
+
+// Close when clicking outside the menu
+document.addEventListener('click', (e) => {
+    if (!navMenu.classList.contains('active')) return;
+    if (navMenu.contains(e.target) || navToggle.contains(e.target)) return;
+    setMenuOpen(false);
 });
 
 /* ============================================
@@ -48,9 +72,9 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
         const targetId = anchor.getAttribute('href');
         if (targetId === '#') return;
-        e.preventDefault();
         const target = document.querySelector(targetId);
         if (target) {
+            e.preventDefault();
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
     });
@@ -150,6 +174,16 @@ function startParticles() {
     initParticles();
     animateParticles();
 }
+
+// Pause the animation loop while the tab is hidden
+document.addEventListener('visibilitychange', () => {
+    if (prefersReducedMotion.matches) return;
+    if (document.hidden) {
+        cancelAnimationFrame(animationId);
+    } else {
+        animateParticles();
+    }
+});
 
 window.addEventListener('resize', () => {
     cancelAnimationFrame(animationId);
