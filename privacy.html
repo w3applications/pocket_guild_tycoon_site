@@ -135,7 +135,7 @@
         <div class="legal-container">
             <div class="legal-header">
                 <h1>Privacy Policy</h1>
-                <p class="effective-date">Effective Date: May 13, 2026</p>
+                <p class="effective-date">Effective Date: September 4, 2026</p>
             </div>
 
             <div class="legal-content">
@@ -146,28 +146,46 @@
                     using the App, you agree to the practices described in this Privacy Policy.</p>
 
                 <h2>2. Information We Collect</h2>
-                <p>We may collect the following types of information:</p>
+                <p>We collect the following types of information:</p>
                 <ul>
-                    <li><strong>Account Information:</strong> If you create an account or sign in, we may collect your
-                        display name, email address, and profile picture.</li>
-                    <li><strong>Gameplay Data:</strong> We collect data related to your in-game activity, such as
-                        progress, achievements, purchases, and interactions with game features.</li>
-                    <li><strong>Device Information:</strong> We may collect information about your device, including
-                        device model, operating system version, unique device identifiers, and mobile network
-                        information.</li>
-                    <li><strong>Usage Data:</strong> We collect information about how you use the App, including session
-                        duration, features accessed, and crash reports.</li>
-                    <li><strong>Purchase Information:</strong> If you make in-app purchases, transaction records are
-                        processed by the applicable platform (Apple App Store or Google Play Store). We do not store
-                        your payment card details.</li>
+                    <li><strong>Account Information:</strong> When you create an account we collect your email address
+                        and a password. The password is stored only as a salted hash and we never see it in plain
+                        text. Your account is also given a public display name (either one you choose or an alias we
+                        generate automatically at sign-up, such as "Crimson Falcon") and an internal Player ID, which
+                        you can see on the Settings screen. We do not offer sign-in through Google, Apple, or any
+                        other third party, and we do not collect a profile picture.</li>
+                    <li><strong>Gameplay Data:</strong> Your cloud save, which includes your heroes and the names you
+                        give them, avatar customisation, buildings, inventory, quests, achievements, login streak, and
+                        earned titles. We also keep your leaderboard score, Colosseum rating and win/loss record, and
+                        your Territory Wars activity and rewards.</li>
+                    <li><strong>Device and Push Data:</strong> Device model, operating system version, and app version.
+                        If you have multiplayer alerts turned on, we also store a push notification token for your
+                        device (see Section 6).</li>
+                    <li><strong>Usage Data:</strong> Anonymous information about how you use the App, including session
+                        duration, features accessed, and crash reports (see Section 7).</li>
+                    <li><strong>Purchase Information:</strong> In-app purchases are processed by the applicable platform
+                        (Apple App Store or Google Play Store) and by RevenueCat, our purchase management provider,
+                        under an anonymous identifier that is not linked to your account. To prevent a purchase from
+                        being rewarded twice, your cloud save keeps a short list of recent store transaction
+                        identifiers. We do not store your payment card details.</li>
+                    <li><strong>Support and Feedback:</strong> If you send feedback from within the App, we receive your
+                        message together with your device model, operating system version, app version, login streak,
+                        hero count, and Player ID, delivered to us by email. If you reset your password, a one-time
+                        code is sent to your email address.</li>
                 </ul>
 
                 <h2>3. How We Use Your Information</h2>
                 <p>We use the information we collect to:</p>
                 <ul>
-                    <li>Provide, operate, and maintain the App and its features.</li>
+                    <li>Provide, operate, and maintain the App and its features, including saving your progress to the
+                        cloud.</li>
+                    <li>Run multiplayer features such as leaderboards, the Colosseum, and Territory Wars, and show your
+                        public profile to other players (see Section 5).</li>
+                    <li>Send you push notifications about Colosseum and Territory Wars events (see Section 6).</li>
+                    <li>Run automated fair-play checks on synced progress (see Section 8).</li>
                     <li>Improve, personalize, and expand our App experience.</li>
-                    <li>Process in-app transactions and manage your account.</li>
+                    <li>Process in-app transactions and manage your account, including sending password-reset
+                        codes.</li>
                     <li>Communicate with you, including for customer support and updates.</li>
                     <li>Monitor and analyze usage trends and preferences.</li>
                     <li>Detect, prevent, and address technical issues, fraud, or cheating.</li>
@@ -178,27 +196,86 @@
                 <p>We do not sell your personal information. We may share your information in the following
                     circumstances:</p>
                 <ul>
-                    <li><strong>Service Providers:</strong> We may share information with third-party vendors who assist
-                        us in operating the App, such as analytics providers and cloud hosting services.</li>
+                    <li><strong>Service Providers:</strong> We share information with vendors who help us operate the
+                        App. These are Google LLC (Firebase Analytics, Firebase Crashlytics, Firebase Cloud Messaging,
+                        Firebase App Check, and Google Cloud hosting of our game server in the United States), MongoDB
+                        Inc. (MongoDB Atlas, the database that stores accounts and cloud saves), RevenueCat Inc.
+                        (in-app purchase management), and Twilio Inc. (SendGrid, used to send password-reset codes and
+                        deliver in-app feedback to us). Each provider processes data only as needed to provide its
+                        service.</li>
+                    <li><strong>Other Players:</strong> Your display name and certain gameplay information are visible
+                        to other players through the multiplayer features described in Section 5.</li>
                     <li><strong>Legal Requirements:</strong> We may disclose your information if required to do so by
                         law, or in response to valid requests by public authorities.</li>
                     <li><strong>Business Transfers:</strong> In the event of a merger, acquisition, or sale of assets,
                         your information may be transferred as part of that transaction.</li>
-                    <li><strong>Leaderboards & Social Features:</strong> Your display name and gameplay statistics may
-                        be visible to other players through in-game leaderboards and social features.</li>
                 </ul>
 
-                <h2>5. Analytics & Crash Reporting</h2>
+                <h2>5. Display Names and What Other Players See</h2>
+                <p><strong>Your display name.</strong> Every account has a public display name. When you sign up we
+                    assign you a randomly generated alias. You can replace it with a name of your choice from the
+                    App's <strong>Settings</strong> screen, and change it again once every 24 hours. Display names
+                    must follow the content rules in our <a href="terms.html">Terms of Use</a>, are checked against
+                    a blocklist of offensive words, and are not guaranteed to be unique. We keep only your current
+                    display name; previous names are overwritten. Please do not use your real name, email address, or
+                    any other personal information as a display name or hero name.</p>
+                <p><strong>What other players can see.</strong> Guild Master Tycoon has no chat, messaging, or friend
+                    features. Other players can see the following about you:</p>
+                <ul>
+                    <li><strong>Leaderboards:</strong> Your display name, earned title, and ranking figures (overall
+                        score, party-quest score, Colosseum rating with wins and losses, and Territory Wars hold time
+                        and battle counts).</li>
+                    <li><strong>Colosseum:</strong> Opponents and players browsing for a challenger see your display
+                        name, title, and the name, class, level, power, and avatar appearance of the hero you sent.
+                        Battle results, battle recaps, and each player's recent-battles history show the display name
+                        and hero of the opponent they fought. Training bots are labelled as such.</li>
+                    <li><strong>Territory Wars:</strong> Players in your war see the territory you hold, your display
+                        name, title, and banner, and the name, class, level, power, and avatar appearance of every
+                        hero in your garrison or attacking party. Siege results name both the attacker and the
+                        defender.</li>
+                    <li><strong>Notifications:</strong> Your display name may appear in push notifications sent to
+                        players you fought or besieged, and theirs may appear in yours.</li>
+                </ul>
+                <p>Hero names you type and the avatars you design are shown to other players wherever your hero
+                    appears. If you encounter a display name or hero name that you find offensive, please contact us
+                    using the details in Section 15 and we will review it.</p>
+
+                <h2>6. Push Notifications</h2>
+                <p>The App can send push notifications about multiplayer events through Google Firebase Cloud
+                    Messaging. The first time you sign in, the App asks for your device's notification permission and,
+                    if you grant it, turns multiplayer alerts on. We then store a push token for your device, together
+                    with the platform (iOS or Android) and the time it was registered, on your account. To send you
+                    relevant Colosseum alerts we also keep a summary of your heroes' levels.</p>
+                <p>We send notifications when a challenger is waiting in your level range, when a Colosseum battle you
+                    entered has been decided, when an opponent requests a rematch, when your territory comes under
+                    siege, and when a siege for or against you has been resolved. These notifications may include the
+                    display name of the other player involved.</p>
+                <p><strong>Your choices:</strong></p>
+                <ul>
+                    <li>Turn alerts off at any time from the App's <strong>Settings</strong> screen using the
+                        "Colosseum Challenger Alerts" switch. This switch also controls Territory Wars alerts. Turning
+                        it off removes the push token for that device from our server.</li>
+                    <li>You can also block notifications for the App in your device's system settings.</li>
+                    <li>Push tokens are removed automatically when a notification can no longer be delivered to a
+                        device and when your account is deleted.</li>
+                </ul>
+                <p>The App also schedules local reminders on your device (for example, when new daily quests are
+                    available or a battle has ended). These are created and shown entirely on your device and are never
+                    sent to us.</p>
+
+                <h2>7. Analytics and Crash Reporting</h2>
                 <p>We use the following third-party services provided by Google LLC to understand how the App is used
                     and to diagnose technical problems:</p>
                 <ul>
                     <li><strong>Google Firebase Analytics:</strong> Collects anonymous gameplay events (such as quest
-                        starts and completions, screen views, and feature interactions) together with a
+                        starts and completions, screen views, feature interactions, shop-offer views, and in-app
+                        purchases with the product purchased, its price, and currency) together with a
                         Google-generated app instance identifier, device model, operating system version, app version,
                         and approximate region derived from your device locale. This data is <em>not</em> linked to
-                        your name, email address, or any account identifier we hold.</li>
-                    <li><strong>Google Firebase Crashlytics:</strong> Collects crash reports — including stack traces,
-                        device state at the time of the crash, and operating system version — to help us identify and
+                        your name, email address, display name, or any account identifier we hold, and the App does
+                        not use your device's advertising identifier.</li>
+                    <li><strong>Google Firebase Crashlytics:</strong> Collects crash reports, including stack traces,
+                        device state at the time of the crash, and operating system version, to help us identify and
                         fix bugs. Crash data is associated only with an installation identifier.</li>
                 </ul>
                 <p>Both services are operated by Google LLC and processed in accordance with
@@ -215,45 +292,75 @@
                         screen.</li>
                     <li>Crash reporting remains active by default so we can continue to receive critical error
                         reports. If you wish to disable crash reporting as well, please contact us using the details
-                        in Section 12.</li>
+                        in Section 15.</li>
                 </ul>
 
-                <h2>6. Data Retention</h2>
-                <p>We retain your personal information for as long as your account is active or as needed to provide you
-                    with our services. We may also retain and use your information to comply with legal obligations,
-                    resolve disputes, and enforce our agreements.</p>
+                <h2>8. Fair Play and Automated Cheat Detection</h2>
+                <p>To keep leaderboards and multiplayer features fair, our server runs automated checks each time your
+                    progress is synced. These checks compare changes in your gold, gems, hero levels, and scores
+                    against the limits that normal play can reach. An account whose progress exceeds those limits is
+                    flagged automatically, and we record the time and reason for the flag.</p>
+                <p>A flagged account is excluded from all leaderboards, cannot enter the Colosseum or take part in
+                    Territory Wars, and stops receiving multiplayer notifications. The flag is not lifted
+                    automatically and the App does not currently notify you when it is applied. If you believe your
+                    account was flagged in error, contact us using the details in Section 15 and a person will review
+                    the decision.</p>
+                <p>If a flagged account is deleted, we keep a small record consisting of a one-way hash of the email
+                    address (which cannot be turned back into the address), the date of the flag, the date of
+                    deletion, and the reason. This record has no expiry date and is used only to re-apply the flag if a
+                    new account is created with the same email address. Accounts that were never flagged leave no
+                    such record.</p>
 
-                <h2>7. Data Security</h2>
+                <h2>9. Data Retention</h2>
+                <p>We retain your account information and cloud save for as long as your account exists. You can delete
+                    your account at any time from the App's <strong>Settings</strong> screen ("Delete Account"; your
+                    password is required). Deleting your account removes your account record, including your email
+                    address, password hash, display name, cloud save, push tokens, and fair-play flags.</p>
+                <p>Records of the multiplayer matches, seasons, and wars you took part in are kept after deletion so that
+                    other players' history and past results remain intact. Those records continue to show the display
+                    name, title, hero names, and avatar appearance you had at the time, along with your Player ID, but
+                    no longer link to an email address. If you would like your name removed from these records, contact
+                    us using the details in Section 15.</p>
+                <p>Server logs, which may include your email address and Player ID, are kept for a limited period for
+                    security and debugging. Records relating to flagged accounts are retained as described in Section
+                    8. We may also retain information where required to comply with legal obligations, resolve
+                    disputes, and enforce our agreements.</p>
+
+                <h2>10. Data Security</h2>
                 <p>We implement commercially reasonable security measures to protect your personal information. However,
                     no method of transmission over the Internet or electronic storage is 100% secure. While we strive to
                     protect your data, we cannot guarantee its absolute security.</p>
 
-                <h2>8. Children's Privacy</h2>
+                <h2>11. Children's Privacy</h2>
                 <p>Guild Master Tycoon is not directed to children under the age of 13. We do not knowingly collect
                     personal information from children under 13. If we become aware that we have inadvertently collected
                     personal data from a child under 13, we will take steps to delete such information promptly.</p>
 
-                <h2>9. Your Rights</h2>
+                <h2>12. Your Rights</h2>
                 <p>Depending on your location, you may have the following rights regarding your personal data:</p>
                 <ul>
                     <li>Access, correct, or delete your personal information.</li>
                     <li>Object to or restrict certain types of processing.</li>
-                    <li>Data portability — receive a copy of your data in a structured, machine-readable format.</li>
+                    <li>Data portability: receive a copy of your data in a structured, machine-readable format.</li>
                     <li>Withdraw consent at any time where processing is based on consent.</li>
                 </ul>
-                <p>To exercise any of these rights, please contact us using the information provided below.</p>
+                <p>Several of these you can exercise yourself inside the App: change your display name, turn analytics
+                    and multiplayer alerts on or off, and delete your account, all from the <strong>Settings</strong>
+                    screen. For anything else, including a copy of your data, removal of your name from historical
+                    multiplayer records, or review of a fair-play flag, please contact us using the information
+                    provided below.</p>
 
-                <h2>10. Third-Party Services</h2>
+                <h2>13. Third-Party Services</h2>
                 <p>The App may contain links to third-party websites or services that are not operated by us. We are not
                     responsible for the privacy practices of these third parties. We encourage you to review the privacy
                     policies of any third-party services you access.</p>
 
-                <h2>11. Changes to This Privacy Policy</h2>
+                <h2>14. Changes to This Privacy Policy</h2>
                 <p>We may update this Privacy Policy from time to time. We will notify you of any material changes by
                     posting the updated policy within the App or on our website. Your continued use of the App after
                     such changes constitutes your acceptance of the revised policy.</p>
 
-                <h2>12. Contact Us</h2>
+                <h2>15. Contact Us</h2>
                 <p>If you have any questions or concerns about this Privacy Policy, please contact us at:</p>
                 <p><strong>Email:</strong> <a href="mailto:games@w3applications.com">games@w3applications.com</a></p>
 
