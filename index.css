@@ -903,6 +903,17 @@ a:hover {
   gap: 0;
 }
 
+/* Link to the genre guide under the steps */
+.steps-guide {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+.steps-guide a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .step-card {
   background: var(--bg-card);
   border: 1px solid var(--glass-border);
