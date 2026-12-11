@@ -135,7 +135,7 @@
         <div class="legal-container">
             <div class="legal-header">
                 <h1>Privacy Policy</h1>
-                <p class="effective-date">Effective Date: December 7, 2026</p>
+                <p class="effective-date">Effective Date: December 11, 2026</p>
             </div>
 
             <div class="legal-content">
@@ -159,8 +159,10 @@
                         earned titles. We also keep your leaderboard score, Colosseum rating and win/loss record, and
                         your Territory Wars activity and rewards.</li>
                     <li><strong>Device and Push Data:</strong> Device model, operating system version, and app version.
-                        If you have multiplayer alerts turned on, we also store a push notification token for your
-                        device (see Section 6).</li>
+                        If you have Battle Alerts turned on, we also store a push notification token for your
+                        device (see Section 6). If you turn on Offers and News, Google Firebase records that your
+                        device has joined our offers lists. That record is held by Firebase and is not stored on
+                        your account.</li>
                     <li><strong>Usage Data:</strong> Anonymous information about how you use the App, including session
                         duration, features accessed, and crash reports (see Section 7).</li>
                     <li><strong>Purchase Information:</strong> In-app purchases are processed by the applicable platform
@@ -169,7 +171,8 @@
                         being rewarded twice, your cloud save keeps a short list of recent store transaction
                         identifiers. Your cloud save also records the date of your most recent purchase and the
                         number of purchases you have made, which the App uses to decide which shop offers to show
-                        you. We do not store your payment card details.</li>
+                        you and, if you have turned on Offers and News, whether your device is included in offers
+                        meant for players who have made a purchase. We do not store your payment card details.</li>
                     <li><strong>Support and Feedback:</strong> If you send feedback from within the App, we receive your
                         message together with your device model, operating system version, app version, login streak,
                         hero count, and Player ID, delivered to us by email. If you reset your password, a one-time
@@ -183,8 +186,8 @@
                         cloud.</li>
                     <li>Run multiplayer features such as leaderboards, the Colosseum, and Territory Wars, and show your
                         public profile to other players (see Section 5).</li>
-                    <li>Send you push notifications about Colosseum and Territory Wars events and, occasionally,
-                        about offers or news (see Section 6).</li>
+                    <li>Send you push notifications about Colosseum and Territory Wars events and, if you have
+                        turned them on, about offers and news (see Section 6).</li>
                     <li>Choose which shop offers to show you, for example a returning-player offer if you have made
                         a purchase before and have not bought anything for some time.</li>
                     <li>Run automated fair-play checks on synced progress (see Section 8).</li>
@@ -240,8 +243,7 @@
                         Your opponent also sees the stance you chose, the balance of your hero's stats, and a
                         round-by-round replay of the duel. Battle results, battle recaps, and each player's
                         recent-battles history show the display name and hero of the opponent they fought. Training
-                        bots are labelled as such. The data our server sends to your opponent's copy of the App for
-                        a match also includes your internal Player ID, which the App does not display.</li>
+                        bots are labelled as such.</li>
                     <li><strong>Territory Wars:</strong> Players in your war see the territory you hold, your display
                         name, title, and banner, and the name, class, level, power, and avatar appearance of every
                         hero in your garrison or attacking party. Siege results name both the attacker and the
@@ -249,6 +251,8 @@
                     <li><strong>Notifications:</strong> Your display name may appear in push notifications sent to
                         players you fought or besieged, and theirs may appear in yours.</li>
                 </ul>
+                <p>Our server does not send your email address or your internal Player ID to other players' copies of
+                    the App.</p>
                 <p>Hero names you type and the avatars you design are shown to other players wherever your hero
                     appears. If you encounter a display name or hero name that you find offensive, please contact us
                     using the details in Section 15 and we will review it.</p>
@@ -264,20 +268,31 @@
                     entered has been decided, when an opponent requests a rematch, when a rival besieges or raiders
                     march on a territory you hold, and when a siege or raid for or against you has been resolved.
                     These notifications may include the display name of the other player involved.</p>
-                <p><strong>Offers and news.</strong> We may also occasionally send push notifications about offers,
-                    events, or news. These may go to all players or to groups of players chosen using the analytics
-                    information described in Section 7, such as whether and how recently a purchase was made. They are
-                    sent through Firebase to devices that allow notifications for the App and are not controlled by
-                    the Battle Alerts switch.</p>
+                <p><strong>Offers and News.</strong> Separately, the App can send occasional push notifications about
+                    offers, events, and game news. These are off unless you turn them on, either with the "Offers and
+                    News" switch on the <strong>Settings</strong> screen or by accepting when the App asks, which it
+                    does once after a purchase. You do not need to be signed in. When the setting is on, your device
+                    joins a general offers list and, if you have made a purchase, a second list for players who have
+                    purchased before. The lists are kept by Google Firebase Cloud Messaging and are not stored on your
+                    account. We send offers and news only to these lists, and we do not use the analytics information
+                    described in Section 7 to choose who receives them.</p>
+                <p><strong>Push tokens.</strong> Your device has a push token only while Battle Alerts is on for a
+                    signed-in player or Offers and News is on. When both are off, the App deletes the token, and push
+                    notifications can no longer be sent to that device.</p>
                 <p><strong>Your choices:</strong></p>
                 <ul>
                     <li>Turn Battle Alerts off at any time from the App's <strong>Settings</strong> screen using the
                         "Battle Alerts" switch, which covers both Colosseum and Territory Wars alerts. Turning it off
-                        removes the push token for that device from our server.</li>
-                    <li>To stop all push notifications, including offers and news, block notifications for the App
-                        in your device's system settings.</li>
-                    <li>Turning off "Anonymous Analytics" (see Section 7) keeps your device out of the groups used to
-                        choose who receives offers.</li>
+                        removes the push token for that device from our server and stops every battle alert to that
+                        device.</li>
+                    <li>Turn Offers and News off at any time with its switch on the <strong>Settings</strong>
+                        screen. Your device then leaves the offers lists.</li>
+                    <li>Signing out removes the device's push token from your account, so battle alerts for that
+                        account stop on that device.</li>
+                    <li>On Android, offers and news arrive in their own "News and Offers" notification category,
+                        which you can mute in your device's system settings without affecting Battle Alerts.</li>
+                    <li>To stop all push notifications, block notifications for the App in your device's system
+                        settings.</li>
                     <li>Push tokens are removed automatically when a notification can no longer be delivered to a
                         device and when your account is deleted.</li>
                 </ul>
@@ -298,10 +313,11 @@
                         "none" or "light"), the number of purchases, and the number of days since the last one. A
                         label recording which version of the new-player tutorial the installation saw is attached
                         as well. We may use this information to group installations, for example those where no
-                        purchase has been made for some time, in order to understand how the App performs for them
-                        and to choose who receives the offers described in Section 6. This data is <em>not</em>
-                        linked to your name, email address, display name, or any account identifier we hold, and the
-                        App does not use your device's advertising identifier.</li>
+                        purchase has been made for some time, in order to understand how the App performs for them.
+                        We do not use it to choose who receives push notifications. This data is <em>not</em>
+                        linked to your name, email address, display name, or any account identifier we hold, we do
+                        not try to match it to individual accounts, and the App does not use your device's
+                        advertising identifier.</li>
                     <li><strong>Google Firebase Crashlytics:</strong> Collects crash reports, including stack traces,
                         device state at the time of the crash, and operating system version, to help us identify and
                         fix bugs. Crash data is associated only with an installation identifier.</li>
@@ -377,9 +393,9 @@
                     <li>Data portability: receive a copy of your data in a structured, machine-readable format.</li>
                     <li>Withdraw consent at any time where processing is based on consent.</li>
                 </ul>
-                <p>Several of these you can exercise yourself inside the App: change your display name, turn analytics
-                    and Battle Alerts on or off, and delete your account, all from the <strong>Settings</strong>
-                    screen. For anything else, including a copy of your data, review of a name that was replaced
+                <p>Several of these you can exercise yourself inside the App: change your display name, turn
+                    analytics, Battle Alerts, and Offers and News on or off, and delete your account, all from the
+                    <strong>Settings</strong> screen. For anything else, including a copy of your data, review of a name that was replaced
                     automatically, or review of a fair-play flag, please contact us using the information provided
                     below.</p>
 
